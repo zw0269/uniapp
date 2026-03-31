@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>125kW 混逆 App — 浅蓝UI效果图</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══ AGENT C: COLOR SYSTEM ═══ */
+:root {
+  /* 主色调：浅蓝体系 */
+  --sky-50:   #F0F8FF;
+  --sky-100:  #E1F2FE;
+  --sky-200:  #BAE3FD;
+  --sky-300:  #7CC8FA;
+  --sky-400:  #39AFF5;
+  --sky-500:  #0EA5E9;
+  --sky-600:  #0284C7;
+  --sky-700:  #0369A1;
+  --sky-800:  #075985;
+  --sky-900:  #0C4A6E;
+
+  --bg-page:   #EEF6FB;
+  --bg-card:   #FFFFFF;
+  --bg-panel:  #F5FAFF;
+  --bg-row:    #F0F7FD;
+  --bg-input:  #F7FBFF;
+
+  --border-light: #C8E4F6;
+  --border-mid:   #93C5E8;
+  --border-focus: #0EA5E9;
+
+  --text-primary: #0C2D48;
+  --text-sec:     #3A6B8A;
+  --text-dim:     #7BA8C0;
+  --text-hint:    #A8CCE0;
+
+  --accent:   #0EA5E9;
+  --accent-d: #0369A1;
+  --accent-l: #BAE3FD;
+
+  --green:  #10B981;
+  --yellow: #F59E0B;
+  --red:    #EF4444;
+  --orange: #F97316;
+
+  --shadow-card: 0 2px 12px rgba(14,165,233,0.10), 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-hi:   0 4px 20px rgba(14,165,233,0.20);
+  --glow-blue:   0 0 16px rgba(14,165,233,0.30);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: linear-gradient(160deg, #D6EEFF 0%, #EEF6FB 40%, #F5FAFF 100%);
+  font-family: 'Noto Sans SC', sans-serif;
+  color: var(--text-primary);
+  min-height:100vh;
+  padding: 40px 16px 80px;
+}
+
+/* ═══ LAYOUT ═══ */
+.app-header {
+  text-align:center; margin-bottom:56px; padding-top:10px;
+}
+.app-header h1 {
+  font-family:'Rajdhani',sans-serif; font-size:44px; font-weight:700;
+  letter-spacing:6px; text-transform:uppercase;
+  background: linear-gradient(135deg, #075985, #0EA5E9, #39AFF5);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.app-header p {
+  font-size:12px; color:var(--text-dim); letter-spacing:4px; margin-top:8px; text-transform:uppercase;
+}
+
+/* team badge */
+.team-row {
+  display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:50px;
+}
+.agent-badge {
+  display:flex; align-items:center; gap:7px;
+  background:var(--bg-card); border:1px solid var(--border-light);
+  border-radius:20px; padding:6px 14px;
+  box-shadow: var(--shadow-card); font-size:12px;
+}
+.agent-icon { font-size:16px; }
+.agent-name { font-family:'Rajdhani',sans-serif; letter-spacing:1px; font-weight:600; color:var(--accent-d); }
+.agent-role { color:var(--text-dim); font-size:11px; }
+.agent-arrow { color:var(--accent); font-weight:700; font-size:14px; }
+
+.section-title {
+  font-family:'Rajdhani',sans-serif; font-size:20px; font-weight:700;
+  letter-spacing:3px; text-transform:uppercase; color:var(--sky-700);
+  margin: 56px 0 8px;
+  display:flex; align-items:center; gap:12px;
+}
+.section-title::before {
+  content:''; width:4px; height:20px; border-radius:2px;
+  background: linear-gradient(180deg, var(--sky-400), var(--sky-600));
+  display:block;
+}
+.section-title small { font-size:12px; color:var(--text-dim); letter-spacing:1px; font-weight:400; }
+
+.page-wrap {
+  display:flex; gap:32px; flex-wrap:wrap; justify-content:center; margin-bottom:48px;
+}
+.phone-col { display:flex; flex-direction:column; align-items:center; gap:12px; }
+.phone-col-label {
+  font-family:'Rajdhani',sans-serif; font-size:11px; letter-spacing:3px;
+  color:var(--text-dim); text-transform:uppercase;
+  background:var(--bg-card); border:1px solid var(--border-light);
+  border-radius:20px; padding:4px 12px;
+}
+
+/* ═══ PHONE FRAME ═══ */
+.phone {
+  width:390px; min-height:820px;
+  background:var(--bg-panel);
+  border-radius:44px;
+  border: 2px solid var(--border-mid);
+  overflow:hidden; position:relative;
+  box-shadow: 0 12px 40px rgba(7,89,133,0.15), 0 2px 8px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.8);
+}
+.phone-notch {
+  width:110px; height:28px;
+  background: var(--sky-900);
+  border-radius:0 0 18px 18px;
+  margin:0 auto; position:relative; z-index:10;
+}
+.phone-inner { padding:0 0 76px; }
+
+/* ═══ STATUS BAR ═══ */
+.status-bar {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:8px 22px 4px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), transparent);
+}
+.status-bar span { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-sec); }
+.ble-dot {
+  display:inline-block; width:7px; height:7px; border-radius:50%;
+  background:var(--green); box-shadow:0 0 6px var(--green);
+  margin-right:4px; animation:blink 2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+/* ═══ SCREEN TITLE ═══ */
+.screen-title {
+  padding:10px 20px 6px;
+  display:flex; align-items:center; justify-content:space-between;
+  font-family:'Rajdhani',sans-serif; font-size:22px; font-weight:700;
+  letter-spacing:3px; text-transform:uppercase; color:var(--sky-800);
+  border-bottom:1px solid var(--border-light);
+}
+
+/* ═══ NAV BAR ═══ */
+.nav-bar {
+  position:absolute; bottom:0; left:0; right:0; height:74px;
+  background:rgba(255,255,255,0.96);
+  border-top:1px solid var(--border-light);
+  display:flex; align-items:center; justify-content:space-around;
+  padding:0 8px 14px;
+  backdrop-filter:blur(20px);
+  box-shadow:0 -4px 20px rgba(14,165,233,0.08);
+}
+.nav-item {
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  flex:1; cursor:pointer; padding-top:8px;
+}
+.nav-icon { font-size:20px; line-height:1; }
+.nav-label { font-size:10px; color:var(--text-dim); font-family:'Rajdhani',sans-serif; letter-spacing:1px; }
+.nav-item.active .nav-label { color:var(--accent); font-weight:600; }
+.nav-item.active .nav-icon-wrap {
+  background:var(--sky-100); border-radius:12px; padding:4px 12px;
+}
+
+/* ═══ CARD ═══ */
+.card {
+  background:var(--bg-card); border:1px solid var(--border-light);
+  border-radius:16px; padding:14px 16px; margin:8px 14px;
+  box-shadow:var(--shadow-card);
+}
+.card-title {
+  font-family:'Rajdhani',sans-serif; font-size:11px; letter-spacing:3px;
+  text-transform:uppercase; color:var(--text-dim); margin-bottom:10px;
+}
+
+/* ═══ TAB BAR ═══ */
+.tab-bar {
+  display:flex; gap:2px; margin:6px 14px 8px;
+  background:var(--sky-100); border-radius:10px; padding:3px;
+  border:1px solid var(--border-light);
+}
+.tab {
+  flex:1; text-align:center; padding:7px 4px;
+  border-radius:8px; font-size:11px;
+  font-family:'Rajdhani',sans-serif; letter-spacing:1px;
+  color:var(--text-dim); cursor:pointer;
+}
+.tab.active {
+  background:var(--bg-card); color:var(--accent);
+  font-weight:600; box-shadow:var(--shadow-card);
+  border:1px solid var(--border-mid);
+}
+
+/* ═══ BADGE ═══ */
+.badge {
+  display:inline-flex; align-items:center; gap:4px;
+  padding:3px 10px; border-radius:20px; font-size:11px;
+  font-family:'Rajdhani',sans-serif; letter-spacing:1px; font-weight:600;
+}
+.badge-green  { background:#ECFDF5; color:var(--green);  border:1px solid #6EE7B7; }
+.badge-yellow { background:#FFFBEB; color:var(--yellow); border:1px solid #FCD34D; }
+.badge-red    { background:#FEF2F2; color:var(--red);    border:1px solid #FCA5A5; }
+.badge-blue   { background:var(--sky-100); color:var(--accent-d); border:1px solid var(--border-mid); }
+
+/* ═══ METRIC ═══ */
+.metric {
+  background:var(--bg-panel); border:1px solid var(--border-light);
+  border-radius:14px; padding:12px 10px; text-align:center;
+}
+.metric-val {
+  font-family:'JetBrains Mono',monospace; font-size:22px; font-weight:700;
+  color:var(--text-primary); line-height:1.1;
+}
+.metric-val.blue   { color:var(--accent); }
+.metric-val.green  { color:var(--green); }
+.metric-val.yellow { color:var(--yellow); }
+.metric-val.red    { color:var(--red); }
+.metric-unit  { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-dim); margin-top:2px; }
+.metric-label { font-size:11px; color:var(--text-sec); margin-top:5px; line-height:1.3; }
+
+/* ═══ DATA ROW ═══ */
+.data-row {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:8px 0; border-bottom:1px solid var(--bg-row);
+}
+.data-row:last-child { border-bottom:none; }
+.data-key { font-size:12px; color:var(--text-sec); }
+.data-val {
+  font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600;
+  color:var(--text-primary);
+}
+.data-val small { font-size:10px; color:var(--text-dim); font-weight:400; }
+
+/* ═══ SECTION HEADER ═══ */
+.section-header {
+  padding:8px 14px 4px;
+  font-family:'Rajdhani',sans-serif; font-size:10px; letter-spacing:3px;
+  color:var(--text-dim); text-transform:uppercase;
+  display:flex; align-items:center; gap:6px;
+}
+.section-header::after {
+  content:''; flex:1; height:1px; background:var(--border-light);
+}
+
+/* ═══ GRID ═══ */
+.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; }
+.grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+
+/* ═══ SOC ARC ═══ */
+.soc-ring-wrap { position:relative; width:120px; height:70px; margin:0 auto 6px; overflow:hidden; }
+.soc-ring-wrap svg { width:120px; height:120px; position:absolute; top:0; left:0; }
+.soc-center-val {
+  position:absolute; bottom:4px; left:50%; transform:translateX(-50%);
+  font-family:'JetBrains Mono',monospace; font-size:22px; font-weight:700; color:var(--accent-d);
+  white-space:nowrap;
+}
+.soc-bar-bg {
+  height:8px; border-radius:4px; background:var(--sky-100);
+  border:1px solid var(--border-light); overflow:hidden; margin:4px 0;
+}
+.soc-bar-fill {
+  height:100%; border-radius:4px;
+  background: linear-gradient(90deg, var(--sky-400), var(--sky-600));
+  box-shadow:0 0 8px rgba(14,165,233,0.35);
+}
+
+/* ═══ ENERGY FLOW ═══ */
+.ef-wrap { position:relative; height:190px; margin:4px 0 6px; }
+.ef-wrap svg { width:100%; height:100%; }
+.ef-node {
+  position:absolute; display:flex; flex-direction:column; align-items:center; gap:4px;
+}
+.ef-box {
+  width:58px; height:58px; border-radius:16px;
+  display:flex; align-items:center; justify-content:center; font-size:24px;
+  border:2px solid; position:relative;
+}
+.ef-box.pcs     { background:#E8F6FF; border-color:var(--border-mid); box-shadow:var(--shadow-card); }
+.ef-box.bat     { background:#ECFDF5; border-color:#6EE7B7; }
+.ef-box.grid    { background:#FFFBEB; border-color:#FCD34D; }
+.ef-box.pv      { background:#FFF7ED; border-color:#FDBA74; }
+.ef-label { font-size:10px; color:var(--text-sec); font-family:'Rajdhani',sans-serif; letter-spacing:1px; }
+.ef-power { font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; color:var(--accent-d); }
+
+/* ═══ PHASE TABLE ═══ */
+.ptable { width:100%; border-collapse:collapse; font-size:12px; }
+.ptable th {
+  padding:6px 8px; color:var(--text-dim); font-weight:400;
+  font-family:'Rajdhani',sans-serif; letter-spacing:1px;
+  border-bottom:1px solid var(--border-light); text-align:right;
+  background:var(--bg-panel); font-size:11px;
+}
+.ptable th:first-child { text-align:left; border-radius:8px 0 0 0; }
+.ptable th:last-child  { border-radius:0 8px 0 0; }
+.ptable td {
+  padding:8px 8px; border-bottom:1px solid var(--bg-row);
+  text-align:right; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--text-primary);
+}
+.ptable td:first-child { text-align:left; font-family:'Noto Sans SC',sans-serif; font-weight:500; }
+.ptable tr:last-child td { border-bottom:none; }
+.pa { color:#0369A1; font-weight:700; }
+.pb { color:#0284C7; font-weight:700; }
+.pc { color:#0EA5E9; font-weight:700; }
+
+/* ═══ PV BARS ═══ */
+.pv-row { display:flex; align-items:center; gap:8px; padding:5px 0; border-bottom:1px solid var(--bg-row); }
+.pv-row:last-child { border-bottom:none; }
+.pv-lbl { width:44px; font-size:11px; color:var(--text-sec); flex-shrink:0; }
+.pv-track { flex:1; height:7px; background:var(--sky-100); border-radius:4px; overflow:hidden; border:1px solid var(--border-light); }
+.pv-fill  { height:100%; border-radius:4px; background:linear-gradient(90deg,#39AFF5,#0284C7); }
+.pv-val   { width:58px; text-align:right; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent-d); font-weight:600; }
+
+/* ═══ TEMP CHIP ═══ */
+.temp-grid { display:flex; gap:6px; flex-wrap:wrap; }
+.temp-chip {
+  flex:1; min-width:56px;
+  background:var(--bg-card); border:1px solid var(--border-light);
+  border-radius:12px; padding:8px 6px; text-align:center;
+  box-shadow:var(--shadow-card);
+}
+.temp-num { font-family:'JetBrains Mono',monospace; font-size:15px; font-weight:700; color:var(--accent-d); }
+.temp-num.warn { color:var(--yellow); }
+.temp-num.hot  { color:var(--red); }
+.temp-lbl { font-size:10px; color:var(--text-dim); margin-top:2px; }
+
+/* ═══ CONTROL ═══ */
+.ctrl-card {
+  background:var(--bg-card); border:1px solid var(--border-light);
+  border-radius:14px; padding:12px 14px; margin:6px 14px;
+  box-shadow:var(--shadow-card);
+}
+.ctrl-label { font-size:11px; color:var(--text-sec); margin-bottom:7px; }
+.ctrl-select {
+  width:100%; background:var(--bg-panel); border:1.5px solid var(--border-mid);
+  border-radius:10px; padding:9px 12px; color:var(--text-primary); font-size:13px;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.ctrl-input-row { display:flex; gap:8px; align-items:center; }
+.ctrl-input {
+  flex:1; background:var(--sky-50); border:1.5px solid var(--border-focus);
+  border-radius:10px; padding:9px 12px; font-family:'JetBrains Mono',monospace;
+  font-size:18px; font-weight:700; color:var(--accent-d); text-align:right;
+  box-shadow:inset 0 1px 3px rgba(14,165,233,0.08);
+}
+.ctrl-unit { width:36px; font-size:11px; color:var(--text-dim); font-family:'Rajdhani',sans-serif; }
+.slider-wrap { margin-top:8px; }
+.slider-track {
+  height:5px; background:var(--sky-100); border-radius:3px; position:relative;
+  border:1px solid var(--border-light);
+}
+.slider-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,var(--sky-300),var(--sky-600)); }
+.slider-thumb {
+  width:18px; height:18px; border-radius:50%;
+  background:var(--bg-card); border:3px solid var(--accent);
+  position:absolute; top:-7px; box-shadow:0 2px 6px rgba(14,165,233,0.4);
+}
+.seg-ctrl {
+  display:flex; gap:2px; background:var(--sky-100);
+  border-radius:10px; padding:3px; border:1px solid var(--border-light);
+}
+.seg-btn { flex:1; padding:7px 4px; border-radius:8px; text-align:center; font-size:11px; color:var(--text-dim); cursor:pointer; }
+.seg-btn.active { background:var(--bg-card); color:var(--accent-d); font-weight:600; box-shadow:var(--shadow-card); border:1px solid var(--border-mid); }
+.toggle-row { display:flex; justify-content:space-between; align-items:center; }
+.toggle { width:46px; height:26px; border-radius:13px; background:var(--sky-100); border:1.5px solid var(--border-mid); position:relative; cursor:pointer; }
+.toggle.on { background:var(--sky-100); border-color:var(--accent); }
+.toggle-knob { width:20px; height:20px; border-radius:50%; background:#CBD5E1; position:absolute; top:2px; left:2px; transition:left 0.2s; }
+.toggle.on .toggle-knob { left:22px; background:var(--accent); box-shadow:0 2px 6px rgba(14,165,233,0.4); }
+.confirm-btn {
+  margin:10px 14px; background:linear-gradient(135deg,var(--sky-500),var(--sky-700));
+  border-radius:14px; padding:14px; text-align:center;
+  font-family:'Rajdhani',sans-serif; font-size:15px; font-weight:700; letter-spacing:3px;
+  color:#fff; cursor:pointer; box-shadow:0 4px 16px rgba(14,165,233,0.35);
+}
+
+/* ═══ FAULT ═══ */
+.fault-item {
+  margin:6px 14px; border-radius:12px; padding:12px 14px;
+  border-left:4px solid; background:var(--bg-card); box-shadow:var(--shadow-card);
+}
+.fault-item.fi-red    { border-color:var(--red);    background:#FFF8F8; }
+.fault-item.fi-yellow { border-color:var(--yellow); background:#FFFDF0; }
+.fault-title { font-size:13px; font-weight:500; margin-bottom:4px; }
+.fault-meta  { font-size:11px; color:var(--text-dim); font-family:'JetBrains Mono',monospace; }
+.fault-tip   { font-size:11px; color:var(--text-sec); margin-top:5px; line-height:1.5; }
+
+/* ═══ BLE ITEM ═══ */
+.ble-item {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:10px 14px; border-bottom:1px solid var(--border-light);
+}
+.ble-item:last-child { border-bottom:none; }
+.ble-left { display:flex; align-items:center; gap:10px; }
+.signal-bars { display:flex; align-items:flex-end; gap:2px; height:14px; }
+.sig-bar { width:3px; background:var(--border-light); border-radius:1px; }
+.sig-bar.on { background:var(--accent); }
+.btn-sm {
+  padding:5px 12px; border-radius:20px; font-size:11px;
+  font-family:'Rajdhani',sans-serif; letter-spacing:1px;
+  border:1.5px solid var(--accent); color:var(--accent-d);
+  background:var(--sky-50); cursor:pointer;
+}
+.btn-sm.danger { border-color:var(--red); color:var(--red); background:#FEF2F2; }
+
+/* ═══ INFO ROW ═══ */
+.info-row {
+  display:flex; justify-content:space-between; align-items:flex-start;
+  padding:9px 14px; border-bottom:1px solid var(--border-light);
+}
+.info-row:last-child { border-bottom:none; }
+.info-key { font-size:12px; color:var(--text-sec); }
+.info-val { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-primary); text-align:right; max-width:55%; word-break:break-all; }
+
+/* warn banner */
+.warn-banner {
+  margin:6px 14px; background:#FEF2F2; border:1px solid #FCA5A5;
+  border-radius:12px; padding:10px 14px; display:flex; align-items:center; gap:10px;
+}
+.warn-banner-text { font-size:12px; color:var(--red); }
+
+/* status card row */
+.status-row { display:flex; gap:6px; padding:6px 14px; }
+.stat-chip {
+  flex:1; background:var(--bg-card); border:1px solid var(--border-light);
+  border-radius:10px; padding:8px 6px; text-align:center; box-shadow:var(--shadow-card);
+}
+.stat-name { font-size:10px; font-family:'Rajdhani',sans-serif; letter-spacing:1px; color:var(--text-dim); }
+.stat-val  { font-size:11px; margin-top:3px; font-weight:600; }
+.stat-ok   { color:var(--green); }
+.stat-warn { color:var(--yellow); }
+.stat-err  { color:var(--red); }
+
+/* mini chart */
+.mini-bars { display:flex; align-items:flex-end; gap:3px; height:50px; padding:4px 0; }
+.mini-bar  { flex:1; border-radius:3px 3px 0 0; background:linear-gradient(180deg,var(--sky-400),var(--sky-200)); min-height:4px; }
+
+/* ═══ FOOTER ═══ */
+.footer {
+  text-align:center; margin-top:60px; padding-bottom:40px;
+  font-family:'Rajdhani',sans-serif; font-size:11px; letter-spacing:3px; color:var(--text-dim);
+  text-transform:uppercase;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<div class="app-header">
+  <h1>PowerSync 125</h1>
+  <p>125kW 混合逆变器管理系统 · Light Blue UI Mockup · v2.0</p>
+</div>
+
+<!-- ═══ AGENT TEAM BANNER ═══ -->
+<div class="team-row">
+  <div class="agent-badge">
+    <span class="agent-icon">🔍</span>
+    <span class="agent-name">Agent A</span>
+    <span class="agent-role">调查 · 信息架构分析</span>
+  </div>
+  <div class="agent-arrow">→</div>
+  <div class="agent-badge">
+    <span class="agent-icon">💻</span>
+    <span class="agent-name">Agent B</span>
+    <span class="agent-role">代码 · HTML/CSS构建</span>
+  </div>
+  <div class="agent-arrow">⇄</div>
+  <div class="agent-badge">
+    <span class="agent-icon">🎨</span>
+    <span class="agent-name">Agent C</span>
+    <span class="agent-role">UI · 浅蓝视觉系统</span>
+  </div>
+  <div class="agent-arrow">→</div>
+  <div class="agent-badge">
+    <span class="agent-icon">✅</span>
+    <span class="agent-name">Agent D</span>
+    <span class="agent-role">评审 · 质量把关</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- P1: DASHBOARD -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section-title">P1 &nbsp;总览 · Dashboard <small>设备状态一览 / 能量流向</small></div>
+<div class="page-wrap">
+
+  <div class="phone-col">
+    <div class="phone-col-label">首页主界面</div>
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-inner">
+        <div class="status-bar">
+          <span><span class="ble-dot"></span>数据棒-001</span>
+          <span style="color:var(--sky-700);font-weight:700">09:42</span>
+          <span>●●●○ -58dBm</span>
+        </div>
+
+        <div class="screen-title">
+          总 览
+          <span class="badge badge-blue">● 并网运行</span>
+        </div>
+
+        <!-- MODULE STATUS -->
+        <div class="status-row">
+          <div class="stat-chip">
+            <div class="stat-name">PCS</div>
+            <div class="stat-val stat-ok">● 正常</div>
+          </div>
+          <div class="stat-chip">
+            <div class="stat-name">BMS</div>
+            <div class="stat-val stat-ok">● 正常</div>
+          </div>
+          <div class="stat-chip">
+            <div class="stat-name">DCDC</div>
+            <div class="stat-val stat-ok">● 正常</div>
+          </div>
+          <div class="stat-chip">
+            <div class="stat-name">PV</div>
+            <div class="stat-val stat-warn">⚠ 告警</div>
+          </div>
+        </div>
+
+        <!-- ENERGY FLOW SVG -->
+        <div class="card" style="padding:12px 14px 10px;">
+          <div class="card-title">能量流向</div>
+          <div class="ef-wrap">
+            <svg viewBox="0 0 362 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- PV → PCS line -->
+              <line x1="82" y1="52" x2="168" y2="95" stroke="#FDBA74" stroke-width="2" stroke-dasharray="6 4" opacity="0.8"/>
+              <polygon points="168,95 157,89 164,102" fill="#F97316" opacity="0.9"/>
+              <!-- PCS → Grid -->
+              <line x1="194" y1="95" x2="280" y2="52" stroke="#39AFF5" stroke-width="2" stroke-dasharray="6 4" opacity="0.8"/>
+              <polygon points="280,52 271,59 282,61" fill="#0EA5E9" opacity="0.9"/>
+              <!-- PCS ↔ Bat -->
+              <line x1="181" y1="120" x2="181" y2="158" stroke="#34D399" stroke-width="2" stroke-dasharray="6 4" opacity="0.8"/>
+              <polygon points="181,158 174,148 188,148" fill="#10B981" opacity="0.9"/>
+              <!-- center glow -->
+              <circle cx="181" cy="95" r="30" fill="rgba(14,165,233,0.04)" stroke="rgba(14,165,233,0.15)" stroke-width="1"/>
+            </svg>
+
+            <!-- PV -->
+            <div class="ef-node" style="left:38px;top:14px;">
+              <div class="ef-box pv">☀️</div>
+              <div class="ef-label">光 伏</div>
+              <div class="ef-power" style="color:#C2410C">78.4 kW</div>
+            </div>
+            <!-- PCS -->
+            <div class="ef-node" style="left:152px;top:62px;">
+              <div class="ef-box pcs">⚡</div>
+              <div class="ef-label">PCS</div>
+              <div class="ef-power">125 kW</div>
+            </div>
+            <!-- Grid -->
+            <div class="ef-node" style="right:38px;top:14px;">
+              <div class="ef-box grid">🏭</div>
+              <div class="ef-label">电 网</div>
+              <div class="ef-power" style="color:#92400E">46.6 kW</div>
+            </div>
+            <!-- Battery -->
+            <div class="ef-node" style="left:152px;bottom:4px;">
+              <div class="ef-box bat">🔋</div>
+              <div class="ef-label">电 池</div>
+              <div class="ef-power" style="color:var(--green)">充 电</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SOC -->
+        <div class="card" style="padding:12px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <div>
+              <div class="card-title" style="margin:0">电池 SOC</div>
+              <div style="font-size:11px;color:var(--text-sec);margin-top:2px;">BMS工作状态：正常充电</div>
+            </div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;color:var(--accent-d);">73<span style="font-size:14px;color:var(--text-dim)">%</span></div>
+          </div>
+          <div class="soc-bar-bg"><div class="soc-bar-fill" style="width:73%"></div></div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;">
+            <span>可放电 186 kWh</span>
+            <span>可充电 68 kWh</span>
+          </div>
+        </div>
+
+        <!-- KEY METRICS -->
+        <div class="grid-2" style="padding:0 14px;gap:8px;margin-bottom:8px;">
+          <div class="metric">
+            <div class="metric-val blue">96.4</div>
+            <div class="metric-unit">kW · 总有功</div>
+            <div class="metric-label">PCS总输出功率</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val" style="color:var(--sky-700)">50.04</div>
+            <div class="metric-unit">Hz</div>
+            <div class="metric-label">电网频率</div>
+          </div>
+        </div>
+        <div class="grid-2" style="padding:0 14px;gap:8px;margin-bottom:8px;">
+          <div class="metric">
+            <div class="metric-val green">78.4</div>
+            <div class="metric-unit">kW · PV总功率</div>
+            <div class="metric-label">光伏总输出</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val" style="color:var(--text-primary)">0.992</div>
+            <div class="metric-unit">功率因数</div>
+            <div class="metric-label">PCS输出总PF</div>
+          </div>
+        </div>
+
+        <!-- ENERGY TODAY -->
+        <div class="card" style="padding:12px 14px;">
+          <div class="card-title">交流累计电量统计</div>
+          <div class="grid-2" style="gap:10px;">
+            <div style="text-align:center;">
+              <div style="font-size:10px;color:var(--text-dim);margin-bottom:4px;">交流累计充电</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--accent-d)">248.6<span style="font-size:11px;color:var(--text-dim)"> kWh</span></div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:10px;color:var(--text-dim);margin-bottom:4px;">交流累计放电</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--green)">183.2<span style="font-size:11px;color:var(--text-dim)"> kWh</span></div>
+            </div>
+          </div>
+          <!-- 16-bit register detail -->
+          <div style="margin-top:8px;padding:8px 10px;background:var(--bg-row);border-radius:10px;border:1px solid var(--border-light);">
+            <div style="font-size:10px;color:var(--text-dim);letter-spacing:2px;margin-bottom:6px;font-family:'Rajdhani',sans-serif;">寄存器原始值 · 16BIT</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <div>
+                <div style="font-size:10px;color:var(--text-sec);margin-bottom:2px;">充电量 高16位</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--accent-d)">0x0000</div>
+              </div>
+              <div>
+                <div style="font-size:10px;color:var(--text-sec);margin-bottom:2px;">充电量 低16位</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--accent-d)">0xF896</div>
+              </div>
+              <div>
+                <div style="font-size:10px;color:var(--text-sec);margin-bottom:2px;">放电量 高16位</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--green)">0x0000</div>
+              </div>
+              <div>
+                <div style="font-size:10px;color:var(--text-sec);margin-bottom:2px;">放电量 低16位</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--green)">0xB750</div>
+              </div>
+            </div>
+          </div>
+          <!-- mini chart -->
+          <div style="margin-top:10px;">
+            <div style="font-size:10px;color:var(--text-dim);margin-bottom:4px;">今日功率趋势</div>
+            <div class="mini-bars">
+              <div class="mini-bar" style="height:20%"></div>
+              <div class="mini-bar" style="height:35%"></div>
+              <div class="mini-bar" style="height:55%"></div>
+              <div class="mini-bar" style="height:70%"></div>
+              <div class="mini-bar" style="height:88%"></div>
+              <div class="mini-bar" style="height:95%"></div>
+              <div class="mini-bar" style="height:100%"></div>
+              <div class="mini-bar" style="height:92%"></div>
+              <div class="mini-bar" style="height:85%"></div>
+              <div class="mini-bar" style="height:78%"></div>
+              <div class="mini-bar" style="height:65%"></div>
+              <div class="mini-bar" style="height:50%"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="nav-bar">
+        <div class="nav-item active"><div class="nav-icon">⊞</div><div class="nav-label">总览</div></div>
+        <div class="nav-item"><div class="nav-icon">📊</div><div class="nav-label">监测</div></div>
+        <div class="nav-item"><div class="nav-icon">🎛</div><div class="nav-label">控制</div></div>
+        <div class="nav-item"><div class="nav-icon">⚠️</div><div class="nav-label">故障</div></div>
+        <div class="nav-item"><div class="nav-icon">ℹ️</div><div class="nav-label">设备</div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /p1 -->
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- P2: MONITOR  -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section-title">P2 &nbsp;实时监测 · Monitor <small>四Tab · 交流 / 直流 / 光伏 / 温度</small></div>
+<div class="page-wrap">
+
+  <!-- TAB A: AC -->
+  <div class="phone-col">
+    <div class="phone-col-label">Tab A · 交流侧</div>
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-inner">
+        <div class="status-bar">
+          <span><span class="ble-dot"></span>数据棒-001</span>
+          <span style="color:var(--sky-700);font-weight:700">09:42</span>
+          <span>●●●○</span>
+        </div>
+        <div class="screen-title">实时监测</div>
+        <div class="tab-bar">
+          <div class="tab active">交流侧</div>
+          <div class="tab">直流/电池</div>
+          <div class="tab">光伏PV</div>
+          <div class="tab">温度</div>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <div class="card-title">三相电压 / 电流 / 功率</div>
+          <table class="ptable">
+            <tr>
+              <th>相别</th><th>电压 V</th><th>电流 A</th><th>有功 kW</th>
+            </tr>
+            <tr>
+              <td class="pa">A 相</td>
+              <td style="color:#0369A1">229.6</td>
+              <td style="color:#0369A1">142.8</td>
+              <td style="color:#0369A1">32.8</td>
+            </tr>
+            <tr>
+              <td class="pb">B 相</td>
+              <td style="color:#0284C7">230.1</td>
+              <td style="color:#0284C7">141.2</td>
+              <td style="color:#0284C7">32.5</td>
+            </tr>
+            <tr>
+              <td class="pc">C 相</td>
+              <td style="color:#0EA5E9">229.8</td>
+              <td style="color:#0EA5E9">143.5</td>
+              <td style="color:#0EA5E9">33.0</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="grid-4" style="padding:0 14px;gap:6px;margin-bottom:8px;">
+          <div class="metric">
+            <div class="metric-val blue" style="font-size:15px">98.3</div>
+            <div class="metric-unit">kW 有功</div>
+            <div class="metric-label">总有功</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val yellow" style="font-size:15px">12.4</div>
+            <div class="metric-unit">kVar</div>
+            <div class="metric-label">总无功</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val" style="font-size:15px;color:var(--sky-700)">99.1</div>
+            <div class="metric-unit">kVA</div>
+            <div class="metric-label">总视在</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val" style="font-size:15px">0.992</div>
+            <div class="metric-unit">PF</div>
+            <div class="metric-label">功率因数</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <div class="card-title">视在功率 / 分相功率因数</div>
+          <div class="data-row"><span class="data-key">PCS总视在功率</span><span class="data-val" style="color:var(--sky-700);font-size:14px">99.1 <small>kVA</small></span></div>
+          <div class="data-row"><span class="data-key">A相视在功率</span><span class="data-val">33.2 <small>kVA</small></span></div>
+          <div class="data-row"><span class="data-key">B相视在功率</span><span class="data-val">32.8 <small>kVA</small></span></div>
+          <div class="data-row"><span class="data-key">C相视在功率</span><span class="data-val">33.4 <small>kVA</small></span></div>
+          <div class="data-row"><span class="data-key">A相功率因数</span><span class="data-val">0.991</span></div>
+          <div class="data-row"><span class="data-key">B相功率因数</span><span class="data-val">0.991</span></div>
+          <div class="data-row"><span class="data-key">C相功率因数</span><span class="data-val">0.992</span></div>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <div class="card-title">电网参数</div>
+          <div class="data-row"><span class="data-key">电网频率</span><span class="data-val" style="color:var(--sky-700);font-weight:700">50.04 <small>Hz</small></span></div>
+          <div class="data-row"><span class="data-key">A相网侧电压</span><span class="data-val">229.8 <small>V</small></span></div>
+          <div class="data-row"><span class="data-key">B相网侧电压</span><span class="data-val">230.2 <small>V</small></span></div>
+          <div class="data-row"><span class="data-key">C相网侧电压</span><span class="data-val">229.9 <small>V</small></span></div>
+          <div class="data-row"><span class="data-key">电压不平衡度</span><span class="data-val">0.8 <small>%</small></span></div>
+          <div class="data-row"><span class="data-key">A相THD</span><span class="data-val">2.1 <small>%</small></span></div>
+          <div class="data-row"><span class="data-key">N相电流</span><span class="data-val">8.4 <small>A</small></span></div>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <div class="card-title">PCS 输入参数</div>
+          <div class="data-row"><span class="data-key">PCS输入功率</span><span class="data-val" style="color:var(--accent-d);font-size:14px">98.6 <small>kW</small></span></div>
+          <div class="data-row"><span class="data-key">PCS输入电压</span><span class="data-val">753.2 <small>V</small></span></div>
+          <div class="data-row"><span class="data-key">PCS输入电流</span><span class="data-val">168.4 <small>A</small></span></div>
+          <div class="data-row"><span class="data-key">PCS当前进度</span><span class="data-val">100 <small>%</small></span></div>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-item"><div class="nav-icon">⊞</div><div class="nav-label">总览</div></div>
+        <div class="nav-item active"><div class="nav-icon">📊</div><div class="nav-label">监测</div></div>
+        <div class="nav-item"><div class="nav-icon">🎛</div><div class="nav-label">控制</div></div>
+        <div class="nav-item"><div class="nav-icon">⚠️</div><div class="nav-label">故障</div></div>
+        <div class="nav-item"><div class="nav-icon">ℹ️</div><div class="nav-label">设备</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB B: DC/BMS -->
+  <div class="phone-col">
+    <div class="phone-col-label">Tab B · 直流 / 电池</div>
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-inner">
+        <div class="status-bar">
+          <span><span class="ble-dot"></span>数据棒-001</span>
+          <span style="color:var(--sky-700);font-weight:700">09:42</span>
+          <span>●●●○</span>
+        </div>
+        <div class="screen-title">实时监测</div>
+        <div class="tab-bar">
+          <div class="tab">交流侧</div>
+          <div class="tab active">直流/电池</div>
+          <div class="tab">光伏PV</div>
+          <div class="tab">温度</div>
+        </div>
+
+        <!-- SOC BIG -->
+        <div class="card" style="padding:14px 16px;">
+          <div style="display:flex;align-items:center;gap:16px;">
+            <div style="text-align:center;">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:44px;font-weight:700;color:var(--accent-d);line-height:1">73<span style="font-size:20px">%</span></div>
+              <div style="font-size:11px;color:var(--text-dim);">BMS SOC</div>
+              <div class="soc-bar-bg" style="margin-top:6px;width:100px;"><div class="soc-bar-fill" style="width:73%"></div></div>
+            </div>
+            <div style="flex:1;">
+              <div class="data-row" style="padding:5px 0;"><span class="data-key">总电压</span><span class="data-val" style="font-size:12px">583.2 <small>V</small></span></div>
+              <div class="data-row" style="padding:5px 0;"><span class="data-key">总电流</span><span class="data-val" style="font-size:12px">-168.4 <small>A</small></span></div>
+              <div class="data-row" style="padding:5px 0;"><span class="data-key">工作状态</span><span class="badge badge-green" style="font-size:10px">正常充电</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <div class="card-title">BMS 工作指令 / 状态</div>
+          <div class="data-row"><span class="data-key">BMS工作指令</span><span class="data-val" style="color:var(--accent-d)">0x0001 <small>充电</small></span></div>
+          <div class="data-row"><span class="data-key">BMS工作状态</span><span class="badge badge-green" style="font-size:10px">正常充电</span></div>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <div class="card-title">BMS 允许参数</div>
+          <div class="data-row"><span class="data-key">允许充电电流</span><span class="data-val">200.0 <small>A</small></span></div>
+          <div class="data-row"><span class="data-key">允许放电电流</span><span class="data-val">215.0 <small>A</small></span></div>
+          <div class="data-row"><span class="data-key">允许充电电压</span><span class="data-val">600.0 <small>V</small></span></div>
+          <div class="data-row"><span class="data-key">允许放电电压</span><span class="data-val">480.0 <small>V</small></span></div>
+          <div class="data-row"><span class="data-key">允许充电功率</span><span class="data-val">116.6 <small>kW</small></span></div>
+          <div class="data-row"><span class="data-key">允许放电功率</span><span class="data-val">125.2 <small>kW</small></span></div>
+          <div class="data-row"><span class="data-key">可充电量</span><span class="data-val">68.0 <small>kWh</small></span></div>
+          <div class="data-row"><span class="data-key">可放电量</span><span class="data-val">186.0 <small>kWh</small></span></div>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <div class="card-title">单体一致性</div>
+          <div class="grid-2" style="gap:8px;">
+            <div class="metric" style="border-left:3px solid var(--red);">
+              <div class="metric-val red" style="font-size:16px">3.368</div>
+              <div class="metric-unit">V</div>
+              <div class="metric-label">单体最高电压</div>
+            </div>
+            <div class="metric" style="border-left:3px solid var(--green);">
+              <div class="metric-val green" style="font-size:16px">3.341</div>
+              <div class="metric-unit">V</div>
+              <div class="metric-label">单体最低电压</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val yellow" style="font-size:16px">36.4</div>
+              <div class="metric-unit">℃</div>
+              <div class="metric-label">最高温度</div>
+            </div>
+            <div class="metric">
+              <div class="metric-val blue" style="font-size:16px">28.1</div>
+              <div class="metric-unit">℃</div>
+              <div class="metric-label">最低温度</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <div class="card-title">DCDC / 直流侧</div>
+          <div class="data-row"><span class="data-key">DCDC输入电压</span><span class="data-val">586.0 <small>V</small></span></div>
+          <div class="data-row"><span class="data-key">DCDC输出电压</span><span class="data-val">753.2 <small>V</small></span></div>
+          <div class="data-row"><span class="data-key">DCDC输入电流</span><span class="data-val">168.4 <small>A</small></span></div>
+          <div class="data-row"><span class="data-key">DCDC输出电流</span><span class="data-val">130.6 <small>A</small></span></div>
+          <div class="data-row"><span class="data-key">DCDC输入功率</span><span class="data-val">98.6 <small>kW</small></span></div>
+          <div class="data-row"><span class="data-key">直流母线电压</span><span class="data-val">752.6 <small>V</small></span></div>
+          <div class="data-row"><span class="data-key">直流母线电流</span><span class="data-val">130.8 <small>A</small></span></div>
+          <div class="data-row"><span class="data-key">直流侧功率</span><span class="data-val">98.4 <small>kW</small></span></div>
+          <div class="data-row"><span class="data-key">PCS电容上直压</span><span class="data-val">376.4 <small>V</small></span></div>
+          <div class="data-row"><span class="data-key">PCS电容下直压</span><span class="data-val">376.2 <small>V</small></span></div>
+          <div class="data-row"><span class="data-key">PCS总直压</span><span class="data-val">752.6 <small>V</small></span></div>
+          <div class="data-row"><span class="data-key">漏电流值</span><span class="data-val">8.3 <small>mA</small></span></div>
+          <div class="data-row"><span class="data-key">绝缘电阻值</span><span class="data-val">4820 <small>KΩ</small></span></div>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-item"><div class="nav-icon">⊞</div><div class="nav-label">总览</div></div>
+        <div class="nav-item active"><div class="nav-icon">📊</div><div class="nav-label">监测</div></div>
+        <div class="nav-item"><div class="nav-icon">🎛</div><div class="nav-label">控制</div></div>
+        <div class="nav-item"><div class="nav-icon">⚠️</div><div class="nav-label">故障</div></div>
+        <div class="nav-item"><div class="nav-icon">ℹ️</div><div class="nav-label">设备</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB C: PV -->
+  <div class="phone-col">
+    <div class="phone-col-label">Tab C · 光伏 PV</div>
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-inner">
+        <div class="status-bar">
+          <span><span class="ble-dot"></span>数据棒-001</span>
+          <span style="color:var(--sky-700);font-weight:700">09:42</span>
+          <span>●●●○</span>
+        </div>
+        <div class="screen-title">实时监测</div>
+        <div class="tab-bar">
+          <div class="tab">交流侧</div>
+          <div class="tab">直流/电池</div>
+          <div class="tab active">光伏PV</div>
+          <div class="tab">温度</div>
+        </div>
+
+        <div class="grid-2" style="padding:0 14px;gap:8px;margin-bottom:8px;">
+          <div class="metric">
+            <div class="metric-val yellow" style="font-size:26px">78.4</div>
+            <div class="metric-unit">kW · 总功率</div>
+            <div class="metric-label">PV总输出功率</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val blue">12</div>
+            <div class="metric-unit">路活跃</div>
+            <div class="metric-label">MPPT支路数</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:12px 14px;">
+          <div class="card-title">支路1~12 输出功率</div>
+          <div class="pv-row"><div class="pv-lbl">支路 1</div><div class="pv-track"><div class="pv-fill" style="width:88%"></div></div><div class="pv-val">8.8 kW</div></div>
+          <div class="pv-row"><div class="pv-lbl">支路 2</div><div class="pv-track"><div class="pv-fill" style="width:82%"></div></div><div class="pv-val">8.2 kW</div></div>
+          <div class="pv-row"><div class="pv-lbl">支路 3</div><div class="pv-track"><div class="pv-fill" style="width:76%"></div></div><div class="pv-val">7.6 kW</div></div>
+          <div class="pv-row"><div class="pv-lbl">支路 4</div><div class="pv-track"><div class="pv-fill" style="width:79%"></div></div><div class="pv-val">7.9 kW</div></div>
+          <div class="pv-row"><div class="pv-lbl">支路 5</div><div class="pv-track"><div class="pv-fill" style="width:84%"></div></div><div class="pv-val">8.4 kW</div></div>
+          <div class="pv-row"><div class="pv-lbl">支路 6</div><div class="pv-track"><div class="pv-fill" style="width:71%"></div></div><div class="pv-val">7.1 kW</div></div>
+          <div class="pv-row"><div class="pv-lbl">支路 7</div><div class="pv-track"><div class="pv-fill" style="width:80%"></div></div><div class="pv-val">8.0 kW</div></div>
+          <div class="pv-row"><div class="pv-lbl">支路 8</div><div class="pv-track"><div class="pv-fill" style="width:62%"></div></div><div class="pv-val">6.2 kW</div></div>
+          <div class="pv-row"><div class="pv-lbl">支路 9</div><div class="pv-track"><div class="pv-fill" style="width:58%"></div></div><div class="pv-val">5.8 kW</div></div>
+          <div class="pv-row"><div class="pv-lbl">支路10</div><div class="pv-track"><div class="pv-fill" style="width:44%"></div></div><div class="pv-val">4.4 kW</div></div>
+          <div class="pv-row"><div class="pv-lbl">支路11</div><div class="pv-track"><div class="pv-fill" style="width:38%"></div></div><div class="pv-val">3.8 kW</div></div>
+          <div class="pv-row"><div class="pv-lbl">支路12</div><div class="pv-track"><div class="pv-fill" style="width:30%"></div></div><div class="pv-val">3.0 kW</div></div>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <div class="card-title">支路电压 / 电流（1~6路）</div>
+          <table class="ptable">
+            <tr><th>支路</th><th>电压 V</th><th>电流 A</th></tr>
+            <tr><td style="color:var(--yellow)">支路1</td><td>580.4</td><td>15.2</td></tr>
+            <tr><td style="color:var(--yellow)">支路2</td><td>578.2</td><td>14.2</td></tr>
+            <tr><td style="color:var(--yellow)">支路3</td><td>576.8</td><td>13.2</td></tr>
+            <tr><td style="color:var(--yellow)">支路4</td><td>579.1</td><td>13.6</td></tr>
+            <tr><td style="color:var(--yellow)">支路5</td><td>578.8</td><td>14.5</td></tr>
+            <tr><td style="color:var(--yellow)">支路6</td><td>577.4</td><td>12.3</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-item"><div class="nav-icon">⊞</div><div class="nav-label">总览</div></div>
+        <div class="nav-item active"><div class="nav-icon">📊</div><div class="nav-label">监测</div></div>
+        <div class="nav-item"><div class="nav-icon">🎛</div><div class="nav-label">控制</div></div>
+        <div class="nav-item"><div class="nav-icon">⚠️</div><div class="nav-label">故障</div></div>
+        <div class="nav-item"><div class="nav-icon">ℹ️</div><div class="nav-label">设备</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB D: TEMP -->
+  <div class="phone-col">
+    <div class="phone-col-label">Tab D · 温度 / 状态</div>
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-inner">
+        <div class="status-bar">
+          <span><span class="ble-dot"></span>数据棒-001</span>
+          <span style="color:var(--sky-700);font-weight:700">09:42</span>
+          <span>●●●○</span>
+        </div>
+        <div class="screen-title">实时监测</div>
+        <div class="tab-bar">
+          <div class="tab">交流侧</div>
+          <div class="tab">直流/电池</div>
+          <div class="tab">光伏PV</div>
+          <div class="tab active">温度</div>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <div class="card-title">PCS 散热器 / IGBT 温度</div>
+          <div class="temp-grid">
+            <div class="temp-chip"><div class="temp-num">42.6</div><div class="temp-lbl">PCS散热器</div></div>
+            <div class="temp-chip"><div class="temp-num warn">68.2</div><div class="temp-lbl">IGBT 1</div></div>
+            <div class="temp-chip"><div class="temp-num warn">67.8</div><div class="temp-lbl">IGBT 2</div></div>
+            <div class="temp-chip"><div class="temp-num">65.1</div><div class="temp-lbl">IGBT 3</div></div>
+            <div class="temp-chip"><div class="temp-num">64.4</div><div class="temp-lbl">IGBT 4</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <div class="card-title">各相温度</div>
+          <div class="temp-grid">
+            <div class="temp-chip"><div class="temp-num" style="color:#0369A1">38.2</div><div class="temp-lbl">A 相</div></div>
+            <div class="temp-chip"><div class="temp-num" style="color:#0284C7">37.8</div><div class="temp-lbl">B 相</div></div>
+            <div class="temp-chip"><div class="temp-num" style="color:#0EA5E9">38.5</div><div class="temp-lbl">C 相</div></div>
+            <div class="temp-chip"><div class="temp-num">36.1</div><div class="temp-lbl">N 相</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <div class="card-title">风道温度</div>
+          <div class="temp-grid">
+            <div class="temp-chip"><div class="temp-num">28.4</div><div class="temp-lbl">进风口温度</div></div>
+            <div class="temp-chip"><div class="temp-num warn">44.6</div><div class="temp-lbl">机柜内部</div></div>
+            <div class="temp-chip"><div class="temp-num">38.2</div><div class="temp-lbl">出风口温度</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <div class="card-title">芯片 / DCDC 温度</div>
+          <div class="data-row"><span class="data-key">片上SOC温度</span><span class="data-val">52.3 <small>℃</small></span></div>
+          <div class="data-row"><span class="data-key">控制芯片结温</span><span class="data-val">58.6 <small>℃</small></span></div>
+          <div class="data-row"><span class="data-key">通讯芯片结温</span><span class="data-val">54.1 <small>℃</small></span></div>
+          <div class="data-row"><span class="data-key">DCDC散热器温度</span><span class="data-val">46.8 <small>℃</small></span></div>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <div class="card-title">PV 模块温度</div>
+          <div class="temp-grid">
+            <div class="temp-chip"><div class="temp-num warn">44.2</div><div class="temp-lbl">PV 1-3</div></div>
+            <div class="temp-chip"><div class="temp-num warn">43.8</div><div class="temp-lbl">PV 4-6</div></div>
+            <div class="temp-chip"><div class="temp-num">42.6</div><div class="temp-lbl">PV 7-9</div></div>
+            <div class="temp-chip"><div class="temp-num">41.4</div><div class="temp-lbl">PV10-12</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <div class="card-title">PCS 状态字</div>
+          <div class="data-row"><span class="data-key">通讯状态字</span><span class="data-val">0x0001</span></div>
+          <div class="data-row"><span class="data-key">当前进度</span><span class="data-val">100 <small>%</small></span></div>
+          <div class="data-row"><span class="data-key">降额标志</span><span class="badge badge-green" style="font-size:10px">未降额</span></div>
+          <div class="data-row"><span class="data-key">降额系数</span><span class="data-val">100 <small>%</small></span></div>
+          <div class="data-row"><span class="data-key">漏电流值</span><span class="data-val">8.3 <small>mA</small></span></div>
+          <div class="data-row"><span class="data-key">绝缘电阻值</span><span class="data-val">4820 <small>KΩ</small></span></div>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-item"><div class="nav-icon">⊞</div><div class="nav-label">总览</div></div>
+        <div class="nav-item active"><div class="nav-icon">📊</div><div class="nav-label">监测</div></div>
+        <div class="nav-item"><div class="nav-icon">🎛</div><div class="nav-label">控制</div></div>
+        <div class="nav-item"><div class="nav-icon">⚠️</div><div class="nav-label">故障</div></div>
+        <div class="nav-item"><div class="nav-icon">ℹ️</div><div class="nav-label">设备</div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /p2 -->
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- P3: CONTROL -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section-title">P3 &nbsp;控制 · Control <small>三Tab · 基础 / 离网分相 / 高级MPPT</small></div>
+<div class="page-wrap">
+
+  <!-- TAB A: BASIC -->
+  <div class="phone-col">
+    <div class="phone-col-label">Tab A · 基础运行控制</div>
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-inner">
+        <div class="status-bar">
+          <span><span class="ble-dot"></span>数据棒-001</span>
+          <span style="color:var(--sky-700);font-weight:700">09:42</span>
+          <span>●●●○</span>
+        </div>
+        <div class="screen-title">
+          控 制
+          <span class="badge badge-blue">🔐 工程师</span>
+        </div>
+        <div class="tab-bar">
+          <div class="tab active">基础控制</div>
+          <div class="tab">离网/分相</div>
+          <div class="tab">高级/MPPT</div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-label">运行模式选择</div>
+          <div class="ctrl-select">
+            <span>3 · 恒功率充电（默认）</span><span style="color:var(--text-dim)">▾</span>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:8px;font-size:11px;color:var(--text-dim);">
+            <span style="background:var(--sky-100);padding:3px 8px;border-radius:8px;">0-无</span>
+            <span style="background:var(--sky-100);padding:3px 8px;border-radius:8px;">1-恒压</span>
+            <span style="background:var(--sky-100);padding:3px 8px;border-radius:8px;">2-恒压</span>
+            <span style="background:var(--accent);color:#fff;padding:3px 8px;border-radius:8px;">3-恒功率</span>
+            <span style="background:var(--sky-100);padding:3px 8px;border-radius:8px;">4-DC恒压</span>
+          </div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-label">并离网设置</div>
+          <div class="seg-ctrl">
+            <div class="seg-btn active">并网模式</div>
+            <div class="seg-btn">VF离网</div>
+            <div class="seg-btn">VSG模式</div>
+          </div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-label">恒功率有功功率期望（三相三线制）</div>
+          <div class="ctrl-input-row">
+            <div class="ctrl-input">-96.4</div>
+            <div class="ctrl-unit">kW</div>
+          </div>
+          <div class="slider-wrap">
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;margin-bottom:4px;">
+              <span>-125 放电</span><span>0</span><span>+125 充电</span>
+            </div>
+            <div class="slider-track">
+              <div class="slider-fill" style="width:61.4%"></div>
+              <div class="slider-thumb" style="left:calc(61.4% - 9px)"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-label">恒功率无功功率期望（三相三线制）</div>
+          <div class="ctrl-input-row">
+            <div class="ctrl-input">+12.4</div>
+            <div class="ctrl-unit">kVar</div>
+          </div>
+          <div style="font-size:10px;color:var(--text-dim);margin-top:4px;">正-感性 / 负-容性</div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-label">恒压充电电压设定值</div>
+          <div class="ctrl-input-row">
+            <div class="ctrl-input">590.0</div>
+            <div class="ctrl-unit">V</div>
+          </div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-label">有功功率控制方式</div>
+          <div class="seg-ctrl">
+            <div class="seg-btn">分相功率控制</div>
+            <div class="seg-btn active">总功率控制</div>
+          </div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-label">无功功率模式</div>
+          <div class="seg-ctrl">
+            <div class="seg-btn active">恒功率模式</div>
+            <div class="seg-btn">恒功率因数</div>
+          </div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-label">(STS) 并离网开关运行模式</div>
+          <div class="ctrl-select"><span>2 · 自动切换</span><span style="color:var(--text-dim)">▾</span></div>
+          <div style="display:flex;gap:6px;margin-top:8px;font-size:11px;color:var(--text-dim);">
+            <span style="background:var(--sky-100);padding:3px 8px;border-radius:8px;">0-手动</span>
+            <span style="background:var(--sky-100);padding:3px 8px;border-radius:8px;">1-并网</span>
+            <span style="background:var(--accent);color:#fff;padding:3px 8px;border-radius:8px;">2-自动</span>
+            <span style="background:var(--sky-100);padding:3px 8px;border-radius:8px;">3-离网</span>
+          </div>
+        </div>
+
+        <div class="confirm-btn">✓ &nbsp; 确 认 下 发 参 数</div>
+        <div style="margin:0 14px 10px;font-size:11px;color:var(--text-dim);text-align:center;">写入操作将记录至操作日志</div>
+
+      </div>
+      <div class="nav-bar">
+        <div class="nav-item"><div class="nav-icon">⊞</div><div class="nav-label">总览</div></div>
+        <div class="nav-item"><div class="nav-icon">📊</div><div class="nav-label">监测</div></div>
+        <div class="nav-item active"><div class="nav-icon">🎛</div><div class="nav-label">控制</div></div>
+        <div class="nav-item"><div class="nav-icon">⚠️</div><div class="nav-label">故障</div></div>
+        <div class="nav-item"><div class="nav-icon">ℹ️</div><div class="nav-label">设备</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB B: OFF-GRID -->
+  <div class="phone-col">
+    <div class="phone-col-label">Tab B · 离网 / 分相</div>
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-inner">
+        <div class="status-bar">
+          <span><span class="ble-dot"></span>数据棒-001</span>
+          <span style="color:var(--sky-700);font-weight:700">09:42</span>
+          <span>●●●○</span>
+        </div>
+        <div class="screen-title">控 制 <span class="badge badge-blue" style="font-size:10px">🔐</span></div>
+        <div class="tab-bar">
+          <div class="tab">基础控制</div>
+          <div class="tab active">离网/分相</div>
+          <div class="tab">高级/MPPT</div>
+        </div>
+
+        <div class="section-header">离网输出设定（三相三线制）</div>
+        <div class="ctrl-card">
+          <div class="ctrl-label">离网输出电压设定</div>
+          <div class="ctrl-input-row"><div class="ctrl-input">230</div><div class="ctrl-unit">V</div></div>
+          <div style="font-size:10px;color:var(--text-dim);margin-top:3px;">默认 230V</div>
+        </div>
+        <div class="ctrl-card">
+          <div class="ctrl-label">离网输出频率设定</div>
+          <div class="ctrl-input-row"><div class="ctrl-input">50.00</div><div class="ctrl-unit">Hz</div></div>
+          <div style="font-size:10px;color:var(--text-dim);margin-top:3px;">系数0.01，写入5000=50.00Hz</div>
+        </div>
+        <div class="ctrl-card">
+          <div class="ctrl-label">离网放电限流值</div>
+          <div class="ctrl-input-row"><div class="ctrl-input">200</div><div class="ctrl-unit">A</div></div>
+        </div>
+
+        <div class="section-header">分相电压给定（三相四线制）</div>
+        <div class="ctrl-card" style="padding:10px 14px;">
+          <div class="ctrl-label">A / B / C 相电压给定</div>
+          <div style="display:flex;gap:6px;">
+            <div style="flex:1;">
+              <div style="font-size:10px;color:#0369A1;margin-bottom:3px;">A 相</div>
+              <div class="ctrl-input" style="font-size:15px;padding:7px 8px;">230</div>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:10px;color:#0284C7;margin-bottom:3px;">B 相</div>
+              <div class="ctrl-input" style="font-size:15px;padding:7px 8px;">230</div>
+            </div>
+            <div style="flex:1;">
+              <div style="font-size:10px;color:#0EA5E9;margin-bottom:3px;">C 相</div>
+              <div class="ctrl-input" style="font-size:15px;padding:7px 8px;">230</div>
+            </div>
+            <div style="padding-top:20px;font-size:11px;color:var(--text-dim);">V</div>
+          </div>
+        </div>
+
+        <div class="section-header">分相功率控制（三相四线制）</div>
+        <div class="ctrl-card" style="padding:10px 14px;">
+          <div class="ctrl-label">A / B / C 相有功功率设定</div>
+          <div style="display:flex;gap:6px;margin-bottom:6px;">
+            <div style="flex:1;"><div style="font-size:10px;color:#0369A1;margin-bottom:3px;">A · kW</div><div class="ctrl-input" style="font-size:14px;padding:7px 6px;">-32.0</div></div>
+            <div style="flex:1;"><div style="font-size:10px;color:#0284C7;margin-bottom:3px;">B · kW</div><div class="ctrl-input" style="font-size:14px;padding:7px 6px;">-32.0</div></div>
+            <div style="flex:1;"><div style="font-size:10px;color:#0EA5E9;margin-bottom:3px;">C · kW</div><div class="ctrl-input" style="font-size:14px;padding:7px 6px;">-32.4</div></div>
+          </div>
+          <div class="ctrl-label" style="margin-top:8px;">A / B / C 相无功功率设定</div>
+          <div style="display:flex;gap:6px;">
+            <div style="flex:1;"><div style="font-size:10px;color:#0369A1;margin-bottom:3px;">A · kVar</div><div class="ctrl-input" style="font-size:14px;padding:7px 6px;">+4.0</div></div>
+            <div style="flex:1;"><div style="font-size:10px;color:#0284C7;margin-bottom:3px;">B · kVar</div><div class="ctrl-input" style="font-size:14px;padding:7px 6px;">+4.0</div></div>
+            <div style="flex:1;"><div style="font-size:10px;color:#0EA5E9;margin-bottom:3px;">C · kVar</div><div class="ctrl-input" style="font-size:14px;padding:7px 6px;">+4.4</div></div>
+          </div>
+        </div>
+
+        <div class="confirm-btn">✓ &nbsp; 确 认 下 发 参 数</div>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-item"><div class="nav-icon">⊞</div><div class="nav-label">总览</div></div>
+        <div class="nav-item"><div class="nav-icon">📊</div><div class="nav-label">监测</div></div>
+        <div class="nav-item active"><div class="nav-icon">🎛</div><div class="nav-label">控制</div></div>
+        <div class="nav-item"><div class="nav-icon">⚠️</div><div class="nav-label">故障</div></div>
+        <div class="nav-item"><div class="nav-icon">ℹ️</div><div class="nav-label">设备</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB C: ADVANCED -->
+  <div class="phone-col">
+    <div class="phone-col-label">Tab C · 高级 / MPPT</div>
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-inner">
+        <div class="status-bar">
+          <span><span class="ble-dot"></span>数据棒-001</span>
+          <span style="color:var(--sky-700);font-weight:700">09:42</span>
+          <span>●●●○</span>
+        </div>
+        <div class="screen-title">控 制 <span class="badge badge-blue" style="font-size:10px">🔐</span></div>
+        <div class="tab-bar">
+          <div class="tab">基础控制</div>
+          <div class="tab">离网/分相</div>
+          <div class="tab active">高级/MPPT</div>
+        </div>
+
+        <div class="section-header">一次调频 / VSG 参数</div>
+        <div class="ctrl-card">
+          <div class="toggle-row">
+            <div><div style="font-size:13px;font-weight:500;color:var(--text-primary)">一次调频使能</div><div style="font-size:11px;color:var(--text-dim);margin-top:2px;">0-禁止 / 1-使能</div></div>
+            <div class="toggle on"><div class="toggle-knob"></div></div>
+          </div>
+        </div>
+        <div class="ctrl-card">
+          <div class="ctrl-label">一次调频频率死区（0.03~0.05Hz）</div>
+          <div class="ctrl-input-row"><div class="ctrl-input">0.03</div><div class="ctrl-unit">Hz</div></div>
+        </div>
+        <div class="ctrl-card">
+          <div class="ctrl-label">一次调频K值（0.5%~3%）</div>
+          <div class="ctrl-input-row"><div class="ctrl-input">1.1</div><div class="ctrl-unit">%</div></div>
+        </div>
+        <div class="ctrl-card">
+          <div class="ctrl-label">VSG频率下垂系数（0~6368）</div>
+          <div class="ctrl-input-row"><div class="ctrl-input">3200</div><div class="ctrl-unit">/</div></div>
+        </div>
+        <div class="ctrl-card">
+          <div class="ctrl-label">VSG电压下垂系数（0~2000）</div>
+          <div class="ctrl-input-row"><div class="ctrl-input">1000</div><div class="ctrl-unit">/</div></div>
+        </div>
+
+        <div class="section-header">MPPT 充电控制</div>
+        <div class="ctrl-card">
+          <div class="ctrl-label">充电模式选择</div>
+          <div class="ctrl-select"><span>3 · 恒功率充电</span><span style="color:var(--text-dim)">▾</span></div>
+        </div>
+        <div class="ctrl-card">
+          <div class="ctrl-label">模块功能选择</div>
+          <div class="seg-ctrl">
+            <div class="seg-btn active">MPPT</div>
+            <div class="seg-btn">双向DC-DC</div>
+          </div>
+        </div>
+        <div class="ctrl-card">
+          <div class="ctrl-label">总功率设定值</div>
+          <div class="ctrl-input-row"><div class="ctrl-input">78.4</div><div class="ctrl-unit">kW</div></div>
+        </div>
+        <div class="ctrl-card">
+          <div class="ctrl-label">功率控制方式选择</div>
+          <div class="seg-ctrl">
+            <div class="seg-btn">分功率控制</div>
+            <div class="seg-btn active">总功率控制</div>
+          </div>
+        </div>
+
+        <div class="section-header">绝缘保护</div>
+        <div class="ctrl-card">
+          <div class="toggle-row">
+            <div><div style="font-size:13px;font-weight:500;color:var(--text-primary)">绝缘检测使能</div></div>
+            <div class="toggle on"><div class="toggle-knob"></div></div>
+          </div>
+        </div>
+        <div class="ctrl-card">
+          <div class="ctrl-label">漏电流阈值</div>
+          <div class="ctrl-input-row"><div class="ctrl-input">300</div><div class="ctrl-unit">mA</div></div>
+        </div>
+        <div class="ctrl-card">
+          <div class="ctrl-label">绝缘电阻阈值</div>
+          <div class="ctrl-input-row"><div class="ctrl-input">1000</div><div class="ctrl-unit">KΩ</div></div>
+        </div>
+        <div class="ctrl-card">
+          <div class="ctrl-label">功率因数设置（-1.0 ~ 1.0）</div>
+          <div class="ctrl-input-row"><div class="ctrl-input">0.992</div><div class="ctrl-unit">/</div></div>
+        </div>
+
+        <div class="confirm-btn">✓ &nbsp; 确 认 下 发 参 数</div>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-item"><div class="nav-icon">⊞</div><div class="nav-label">总览</div></div>
+        <div class="nav-item"><div class="nav-icon">📊</div><div class="nav-label">监测</div></div>
+        <div class="nav-item active"><div class="nav-icon">🎛</div><div class="nav-label">控制</div></div>
+        <div class="nav-item"><div class="nav-icon">⚠️</div><div class="nav-label">故障</div></div>
+        <div class="nav-item"><div class="nav-icon">ℹ️</div><div class="nav-label">设备</div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /p3 -->
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- P4: FAULT -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section-title">P4 &nbsp;故障告警 · Fault <small>当前故障 / 历史记录 / 故障说明</small></div>
+<div class="page-wrap">
+
+  <!-- CURRENT -->
+  <div class="phone-col">
+    <div class="phone-col-label">当前故障</div>
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-inner">
+        <div class="status-bar">
+          <span><span class="ble-dot"></span>数据棒-001</span>
+          <span style="color:var(--sky-700);font-weight:700">09:42</span>
+          <span>●●●○</span>
+        </div>
+        <div class="screen-title">
+          故障告警
+          <span class="badge badge-red">3 活跃</span>
+        </div>
+        <div class="tab-bar">
+          <div class="tab active">当前(3)</div>
+          <div class="tab">历史记录</div>
+          <div class="tab">故障说明</div>
+        </div>
+
+        <div class="warn-banner">
+          <span style="font-size:20px;">🔴</span>
+          <div class="warn-banner-text">检测到 3 个活跃故障，请尽快处理</div>
+        </div>
+
+        <div class="fault-item fi-red">
+          <div class="fault-title" style="color:var(--red)">🔴 IGBT 过温保护触发</div>
+          <div class="fault-meta">来源：PCS故障字2 · Bit3 · 原始值 0x0008</div>
+          <div class="fault-meta">时间：2026-03-05 &nbsp;09:23:11</div>
+          <div class="fault-tip">建议：检查散热风扇运行状态，确认进风口无堵塞，核查IGBT温度曲线</div>
+        </div>
+
+        <div class="fault-item fi-red">
+          <div class="fault-title" style="color:var(--red)">🔴 DCDC 直流侧过压</div>
+          <div class="fault-meta">来源：DCDC故障字1 · Bit1 · 原始值 0x0002</div>
+          <div class="fault-meta">时间：2026-03-05 &nbsp;09:23:09</div>
+          <div class="fault-tip">建议：检查直流侧电压设定值，核查BMS上报电压是否异常</div>
+        </div>
+
+        <div class="fault-item fi-yellow">
+          <div class="fault-title" style="color:var(--yellow)">⚠ PV支路10功率异常偏低</div>
+          <div class="fault-meta">来源：DSP告警 · Bit6 · 原始值 0x0040</div>
+          <div class="fault-meta">时间：2026-03-05 &nbsp;08:58:44</div>
+          <div class="fault-tip">建议：检查支路10接线及组件，确认无遮挡或损坏</div>
+        </div>
+
+        <div class="section-header">故障寄存器原始状态</div>
+        <div class="card" style="padding:12px;">
+          <div class="data-row"><span class="data-key">PCS故障字1</span><span class="data-val" style="font-size:12px;color:var(--red)">0x0008</span></div>
+          <div class="data-row"><span class="data-key">PCS故障字2</span><span class="data-val" style="font-size:12px;color:var(--red)">0x0004</span></div>
+          <div class="data-row"><span class="data-key">PCS故障字3</span><span class="data-val" style="font-size:12px;color:var(--green)">0x0000</span></div>
+          <div class="data-row"><span class="data-key">PCS故障字4</span><span class="data-val" style="font-size:12px;color:var(--green)">0x0000</span></div>
+          <div class="data-row"><span class="data-key">PCS故障字5</span><span class="data-val" style="font-size:12px;color:var(--green)">0x0000</span></div>
+          <div class="data-row"><span class="data-key">DCDC故障字1</span><span class="data-val" style="font-size:12px;color:var(--red)">0x0002</span></div>
+          <div class="data-row"><span class="data-key">DCDC故障字2~4</span><span class="data-val" style="font-size:12px;color:var(--green)">0x0000</span></div>
+          <div class="data-row"><span class="data-key">DSP告警</span><span class="data-val" style="font-size:12px;color:var(--yellow)">0x0040</span></div>
+          <div class="data-row"><span class="data-key">M4故障字1~2</span><span class="data-val" style="font-size:12px;color:var(--green)">0x0000</span></div>
+        </div>
+      </div>
+      <div class="nav-bar">
+        <div class="nav-item"><div class="nav-icon">⊞</div><div class="nav-label">总览</div></div>
+        <div class="nav-item"><div class="nav-icon">📊</div><div class="nav-label">监测</div></div>
+        <div class="nav-item"><div class="nav-icon">🎛</div><div class="nav-label">控制</div></div>
+        <div class="nav-item active"><div class="nav-icon">⚠️</div><div class="nav-label">故障</div></div>
+        <div class="nav-item"><div class="nav-icon">ℹ️</div><div class="nav-label">设备</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="phone-col">
+    <div class="phone-col-label">历史记录</div>
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-inner">
+        <div class="status-bar">
+          <span><span class="ble-dot"></span>数据棒-001</span>
+          <span style="color:var(--sky-700);font-weight:700">09:42</span>
+          <span>●●●○</span>
+        </div>
+        <div class="screen-title">故障告警</div>
+        <div class="tab-bar">
+          <div class="tab">当前(3)</div>
+          <div class="tab active">历史记录</div>
+          <div class="tab">故障说明</div>
+        </div>
+
+        <div style="padding:0 14px 8px;display:flex;gap:6px;align-items:center;">
+          <span class="badge badge-blue" style="cursor:pointer">全部</span>
+          <span class="badge" style="background:var(--bg-card);color:var(--text-sec);border:1px solid var(--border-light);cursor:pointer">🔴 故障</span>
+          <span class="badge" style="background:var(--bg-card);color:var(--text-sec);border:1px solid var(--border-light);cursor:pointer">⚠ 告警</span>
+          <span style="margin-left:auto;font-size:11px;color:var(--text-dim)">近 30 天</span>
+        </div>
+
+        <div class="card" style="padding:0;overflow:hidden;">
+          <div style="padding:10px 14px;border-bottom:1px solid var(--border-light);">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;color:var(--red);font-weight:500;">🔴 IGBT过温保护</span>
+              <span class="badge badge-green" style="font-size:10px">已恢复</span>
+            </div>
+            <div style="font-size:10px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;margin-top:3px;">03-04 14:32:08 → 14:38:22（持续6分14秒）</div>
+          </div>
+          <div style="padding:10px 14px;border-bottom:1px solid var(--border-light);">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;color:var(--yellow);font-weight:500;">⚠ 电网过频告警</span>
+              <span class="badge badge-green" style="font-size:10px">已恢复</span>
+            </div>
+            <div style="font-size:10px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;margin-top:3px;">03-03 22:14:55 → 22:15:10（持续15秒）</div>
+          </div>
+          <div style="padding:10px 14px;border-bottom:1px solid var(--border-light);">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;color:var(--red);font-weight:500;">🔴 BMS通讯中断</span>
+              <span class="badge badge-green" style="font-size:10px">已恢复</span>
+            </div>
+            <div style="font-size:10px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;margin-top:3px;">03-02 06:08:12 → 06:08:44（持续32秒）</div>
+          </div>
+          <div style="padding:10px 14px;border-bottom:1px solid var(--border-light);">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;color:var(--yellow);font-weight:500;">⚠ 绝缘电阻偏低</span>
+              <span class="badge badge-green" style="font-size:10px">已恢复</span>
+            </div>
+            <div style="font-size:10px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;margin-top:3px;">03-01 11:22:40 → 11:25:18（持续2分38秒）</div>
+          </div>
+          <div style="padding:10px 14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;color:var(--red);font-weight:500;">🔴 DCDC直流侧过压</span>
+              <span class="badge badge-green" style="font-size:10px">已恢复</span>
+            </div>
+            <div style="font-size:10px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;margin-top:3px;">02-28 09:01:33 → 09:02:05（持续32秒）</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin:8px 14px;">
+          <div style="flex:1;text-align:center;padding:10px;background:var(--sky-50);border:1.5px solid var(--border-mid);border-radius:12px;font-size:12px;color:var(--accent-d);cursor:pointer;font-family:'Rajdhani',sans-serif;letter-spacing:1px;">
+            📤 导出记录
+          </div>
+          <div style="flex:1;text-align:center;padding:10px;background:#FEF2F2;border:1.5px solid #FCA5A5;border-radius:12px;font-size:12px;color:var(--red);cursor:pointer;font-family:'Rajdhani',sans-serif;letter-spacing:1px;">
+            🗑 清除记录
+          </div>
+        </div>
+
+      </div>
+      <div class="nav-bar">
+        <div class="nav-item"><div class="nav-icon">⊞</div><div class="nav-label">总览</div></div>
+        <div class="nav-item"><div class="nav-icon">📊</div><div class="nav-label">监测</div></div>
+        <div class="nav-item"><div class="nav-icon">🎛</div><div class="nav-label">控制</div></div>
+        <div class="nav-item active"><div class="nav-icon">⚠️</div><div class="nav-label">故障</div></div>
+        <div class="nav-item"><div class="nav-icon">ℹ️</div><div class="nav-label">设备</div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /p4 -->
+
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- P5: DEVICE INFO -->
+<!-- ══════════════════════════════════════════════ -->
+<div class="section-title">P5 &nbsp;设备信息 · Device <small>SN码 / 软件版本 / 蓝牙管理</small></div>
+<div class="page-wrap">
+
+  <!-- INFO -->
+  <div class="phone-col">
+    <div class="phone-col-label">设备信息 / 版本</div>
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-inner">
+        <div class="status-bar">
+          <span><span class="ble-dot"></span>数据棒-001</span>
+          <span style="color:var(--sky-700);font-weight:700">09:42</span>
+          <span>●●●○</span>
+        </div>
+        <div class="screen-title">设 备 信 息</div>
+
+        <!-- DEVICE CARD TOP -->
+        <div class="card" style="padding:14px 16px;background:linear-gradient(135deg,var(--sky-50),var(--sky-100));border-color:var(--border-mid);">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div style="width:56px;height:56px;background:white;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;border:1px solid var(--border-light);box-shadow:var(--shadow-card);">⚡</div>
+            <div>
+              <div style="font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;letter-spacing:2px;color:var(--sky-800);">125kW 混合逆变器</div>
+              <div style="font-size:11px;color:var(--text-sec);margin-top:2px;">PCS-2024030500125A</div>
+              <div class="badge badge-green" style="font-size:10px;margin-top:4px;">● 运行正常</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">PCS 信息</div>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <div class="info-row"><div class="info-key">PCS序列号</div><div class="info-val">PCS-2024030500125A</div></div>
+          <div class="info-row"><div class="info-key">额定功率</div><div class="info-val">125 kW</div></div>
+          <div class="info-row"><div class="info-key">控制软件版本</div><div class="info-val">V3.2.1-R045</div></div>
+          <div class="info-row"><div class="info-key">控制分支版本号</div><div class="info-val">Branch-045</div></div>
+          <div class="info-row"><div class="info-key">通讯软件版本</div><div class="info-val">V2.1.0-R012</div></div>
+          <div class="info-row"><div class="info-key">通讯分支版本号</div><div class="info-val">Branch-012</div></div>
+          <div class="info-row"><div class="info-key">FPGA程序版本</div><div class="info-val">V1.8.3</div></div>
+          <div class="info-row"><div class="info-key">DCDC程序版本</div><div class="info-val">V2.0.1</div></div>
+          <div class="info-row"><div class="info-key">PCS当前状态</div><div class="info-val"><span class="badge badge-blue" style="font-size:10px">并网运行</span></div></div>
+        </div>
+
+        <div class="section-header">BMS 信息</div>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <div class="info-row"><div class="info-key">BMS序列号</div><div class="info-val">BMS-2024020800256B</div></div>
+          <div class="info-row"><div class="info-key">BMS软件版本</div><div class="info-val">V4.1.2-B0068</div></div>
+          <div class="info-row"><div class="info-key">BMS工作状态</div><div class="info-val"><span class="badge badge-green" style="font-size:10px">正常充电</span></div></div>
+          <div class="info-row"><div class="info-key">BMS工作指令</div><div class="info-val">0x0001</div></div>
+        </div>
+
+        <div class="section-header">系统时钟</div>
+        <div class="card" style="padding:14px 16px;text-align:center;">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:32px;font-weight:700;color:var(--accent-d);letter-spacing:4px;">09:42:15</div>
+          <div style="font-size:12px;color:var(--text-sec);margin-top:4px;letter-spacing:2px;">2026 年 03 月 05 日 · 星期四</div>
+          <div style="margin-top:10px;">
+            <span class="btn-sm" style="cursor:pointer;">📅 &nbsp;同步对时</span>
+          </div>
+        </div>
+
+      </div>
+      <div class="nav-bar">
+        <div class="nav-item"><div class="nav-icon">⊞</div><div class="nav-label">总览</div></div>
+        <div class="nav-item"><div class="nav-icon">📊</div><div class="nav-label">监测</div></div>
+        <div class="nav-item"><div class="nav-icon">🎛</div><div class="nav-label">控制</div></div>
+        <div class="nav-item"><div class="nav-icon">⚠️</div><div class="nav-label">故障</div></div>
+        <div class="nav-item active"><div class="nav-icon">ℹ️</div><div class="nav-label">设备</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLE MANAGER -->
+  <div class="phone-col">
+    <div class="phone-col-label">蓝牙连接管理</div>
+    <div class="phone">
+      <div class="phone-notch"></div>
+      <div class="phone-inner">
+        <div class="status-bar">
+          <span><span class="ble-dot"></span>已连接</span>
+          <span style="color:var(--sky-700);font-weight:700">09:42</span>
+          <span>●●●○</span>
+        </div>
+        <div class="screen-title">蓝 牙 管 理</div>
+
+        <!-- CONNECTED DEVICE -->
+        <div class="section-header">当前连接设备</div>
+        <div class="card" style="padding:14px 16px;background:linear-gradient(135deg,var(--sky-50),var(--sky-100));border-color:var(--border-mid);">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:48px;height:48px;background:white;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;border:1px solid var(--border-light);">📡</div>
+            <div style="flex:1;">
+              <div style="font-size:15px;font-weight:600;color:var(--sky-800);">数据棒-001</div>
+              <div style="font-size:11px;color:var(--text-sec);font-family:'JetBrains Mono',monospace;margin-top:2px;">A4:CF:12:88:2E:01</div>
+              <div style="font-size:11px;color:var(--green);margin-top:2px;font-weight:600;">● 已连接 · -58 dBm</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px;">
+            <div style="flex:1;text-align:center;padding:8px;background:white;border:1px solid var(--border-light);border-radius:10px;box-shadow:var(--shadow-card);">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:var(--accent-d)">00:45:23</div>
+              <div style="font-size:10px;color:var(--text-dim)">连接时长</div>
+            </div>
+            <div style="flex:1;text-align:center;padding:8px;background:white;border:1px solid var(--border-light);border-radius:10px;box-shadow:var(--shadow-card);">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:var(--green)">1,284</div>
+              <div style="font-size:10px;color:var(--text-dim)">轮询次数</div>
+            </div>
+          </div>
+          <div class="btn-sm danger" style="display:block;text-align:center;margin-top:10px;padding:9px;">断开当前连接</div>
+        </div>
+
+        <!-- SCAN -->
+        <div class="section-header">附近设备</div>
+        <div style="padding:0 14px 8px;">
+          <div style="background:linear-gradient(135deg,var(--sky-500),var(--sky-700));border-radius:12px;padding:12px;text-align:center;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;letter-spacing:3px;color:#fff;cursor:pointer;box-shadow:0 4px 16px rgba(14,165,233,0.35);">
+            🔍 &nbsp; 扫 描 附 近 设 备
+          </div>
+        </div>
+
+        <div class="card" style="padding:0;overflow:hidden;">
+          <div class="ble-item">
+            <div class="ble-left">
+              <div style="font-size:22px;">📡</div>
+              <div>
+                <div style="font-size:13px;font-weight:500;">数据棒-001</div>
+                <div style="font-size:10px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;">A4:CF:12:88:2E:01</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="signal-bars">
+                <div class="sig-bar on" style="height:4px"></div>
+                <div class="sig-bar on" style="height:7px"></div>
+                <div class="sig-bar on" style="height:10px"></div>
+                <div class="sig-bar" style="height:13px"></div>
+              </div>
+              <div class="btn-sm danger" style="font-size:10px;padding:4px 10px;">断开</div>
+            </div>
+          </div>
+          <div class="ble-item">
+            <div class="ble-left">
+              <div style="font-size:22px;">📡</div>
+              <div>
+                <div style="font-size:13px;font-weight:500;">数据棒-002</div>
+                <div style="font-size:10px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;">B8:27:EB:44:1F:22</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="signal-bars">
+                <div class="sig-bar on" style="height:4px"></div>
+                <div class="sig-bar on" style="height:7px"></div>
+                <div class="sig-bar" style="height:10px"></div>
+                <div class="sig-bar" style="height:13px"></div>
+              </div>
+              <div class="btn-sm" style="font-size:10px;padding:4px 10px;">连接</div>
+            </div>
+          </div>
+          <div class="ble-item">
+            <div class="ble-left">
+              <div style="font-size:22px;">📡</div>
+              <div>
+                <div style="font-size:13px;font-weight:500;">数据棒-003</div>
+                <div style="font-size:10px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;">DC:A6:32:8B:5C:44</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="signal-bars">
+                <div class="sig-bar on" style="height:4px"></div>
+                <div class="sig-bar" style="height:7px"></div>
+                <div class="sig-bar" style="height:10px"></div>
+                <div class="sig-bar" style="height:13px"></div>
+              </div>
+              <div class="btn-sm" style="font-size:10px;padding:4px 10px;">连接</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- POLL SETTINGS -->
+        <div class="section-header">轮询设置</div>
+        <div class="ctrl-card">
+          <div class="ctrl-label">数据刷新频率</div>
+          <div class="seg-ctrl">
+            <div class="seg-btn">0.5s</div>
+            <div class="seg-btn active">1s</div>
+            <div class="seg-btn">2s</div>
+            <div class="seg-btn">5s</div>
+          </div>
+        </div>
+        <div class="ctrl-card">
+          <div class="ctrl-label">本地数据存储周期</div>
+          <div class="seg-ctrl">
+            <div class="seg-btn">3天</div>
+            <div class="seg-btn active">7天</div>
+            <div class="seg-btn">30天</div>
+          </div>
+        </div>
+
+        <!-- LOG EXPORT -->
+        <div style="display:flex;gap:8px;margin:6px 14px 10px;">
+          <div style="flex:1;text-align:center;padding:10px;background:var(--sky-50);border:1.5px solid var(--border-mid);border-radius:12px;font-size:12px;color:var(--accent-d);cursor:pointer;font-family:'Rajdhani',sans-serif;letter-spacing:1px;">
+            📋 操作日志
+          </div>
+          <div style="flex:1;text-align:center;padding:10px;background:var(--sky-50);border:1.5px solid var(--border-mid);border-radius:12px;font-size:12px;color:var(--accent-d);cursor:pointer;font-family:'Rajdhani',sans-serif;letter-spacing:1px;">
+            📤 导出数据
+          </div>
+        </div>
+
+      </div>
+      <div class="nav-bar">
+        <div class="nav-item"><div class="nav-icon">⊞</div><div class="nav-label">总览</div></div>
+        <div class="nav-item"><div class="nav-icon">📊</div><div class="nav-label">监测</div></div>
+        <div class="nav-item"><div class="nav-icon">🎛</div><div class="nav-label">控制</div></div>
+        <div class="nav-item"><div class="nav-icon">⚠️</div><div class="nav-label">故障</div></div>
+        <div class="nav-item active"><div class="nav-icon">ℹ️</div><div class="nav-label">设备</div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /p5 -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <div>PowerSync 125 · 浅蓝UI效果图 v2.1 · 125kW 混合逆变器管理系统</div>
+  <div style="margin-top:6px;color:var(--text-hint)">
+    Agent A 调查 · Agent B 代码 · Agent C UI设计 · Agent D 评审 · 共同完成
+  </div>
+  <div style="margin-top:6px;color:var(--text-hint)">
+    P1总览(含16bit寄存器) · P2监测×4Tab(总视在/BMS指令/允充放电压) · P3控制×3Tab(STS模式) · P4故障×2Tab · P5设备×2Tab
+  </div>
+</div>
+
+</body>
+</html>
